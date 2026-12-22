@@ -40,18 +40,30 @@ pip install -r requirements.txt
 - `app.py` — Flask demo: upload a plain PDF, get it re-locked with a random
   passphrase, see the cost table. `python app.py` → http://127.0.0.1:5000
 
+## 5. Reproduce every table (FR-5 / FR-7 / FR-8)
+
+`make_tables.py` regenerates everything from source in one command: the keyspace
+table, the crack-time-by-revision table (`tables/cracktime_by_revision.csv`) and
+the fix-overhead sweep (`tables/fix_overhead.csv`).
+
+```
+python make_tables.py             # reuse results.json
+python make_tables.py --recrack   # rebuild test PDFs + re-run the crack too
+```
+
 ## Tests
 
 ```
-python test_keyspace.py && python test_make_test_pdfs.py \
-  && python test_crack.py && python test_fix.py        # each -> ok
+python test_keyspace.py && python test_make_test_pdfs.py && python test_crack.py \
+  && python test_fix.py && python test_make_tables.py        # each -> ok
 ```
 
 ## Not built yet
 
 - **hashcat path** (FR-4) — `pdf2john.py` + `hashcat` for GPU-comparable numbers
   (the `rule_mask` / `hashcat_mode` columns are already in the catalogue/manifest).
-- **Fix overhead table** across varied real PDFs (FR-7) — `measure()` is ready.
-- **Summary-table generator** `make_tables.py` (FR-5, FR-8).
+- **Catalogue verification** — replace each `TODO-verify` rule with a confirmed
+  public source + date (FR-1).
+- **Usability pilot** of the passphrase (journal phase).
 
 `eff_large_wordlist.txt` is the EFF long wordlist (CC-BY, eff.org).
