@@ -1,11 +1,19 @@
 institution,statement_type,rule_plain_english,keyspace_name_known,keyspace_name_unknown,bits_name_known,bits_name_unknown
-SBI Card,credit card,first 4 letters of name in caps then DDMM of birth,366,167253216,8.5,27.3
-HDFC Bank,savings,date of birth as DDMMYYYY,24522,24522,14.6,14.6
-HDFC Bank,credit card,first 4 letters of name then last 4 digits of card,10000,4569760000,13.3,32.1
-ICICI Bank,savings,first 4 letters of name in caps then DDMM of birth,366,167253216,8.5,27.3
-Axis Bank,savings,first 4 letters of name then DDMM of birth,366,167253216,8.5,27.3
-Kotak Mahindra Bank,savings,date of birth as DDMMYYYY,24522,24522,14.6,14.6
-State Bank of India,savings,last 5 digits of account number,100000,100000,16.6,16.6
-LIC,policy statement,date of birth as DDMMYYYY,24522,24522,14.6,14.6
-Income Tax Dept,e-PAN,PAN in lowercase then DOB as DDMMYYYY,75752326590720000,75752326590720000,56.1,56.1
-CAMS / KFintech CAS,mutual fund CAS,10 character PAN,3089157760000,3089157760000,41.5,41.5
+HDFC Bank,savings,numeric Customer ID,100000000,100000000,26.6,26.6
+SBI,savings,last 5 digits of mobile then DOB as DDMMYY,3660000000,3660000000,31.8,31.8
+SBI Card,credit card,DOB as DDMMYYYY then last 4 of card,245220000,245220000,27.9,27.9
+ICICI Bank,savings,first 4 letters of name (lowercase) then DDMM,366,167253216,8.5,27.3
+ICICI Bank,credit card,last 4 digits of card number,10000,10000,13.3,13.3
+Axis Bank,credit card,first 4 letters of name (caps) then DDMM,366,167253216,8.5,27.3
+Kotak Mahindra Bank,savings,Customer Relationship Number (CRN),100000000,100000000,26.6,26.6
+Bank of Baroda,savings,first 4 letters of name (lowercase) then DDMM,366,167253216,8.5,27.3
+Punjab National Bank,savings,DOB as DDMMYYYY,24522,24522,14.6,14.6
+Union Bank of India,savings,first 4 letters of name (caps) then DDMM,366,167253216,8.5,27.3
+Federal Bank,savings,first 4 letters of name (caps) then DDMM,366,167253216,8.5,27.3
+HDFC Bank,credit card,first 4 letters of name (caps) then last 4 of card,10000,4569760000,13.3,32.1
+Income Tax Dept,e-PAN,DOB as DDMMYYYY,24522,24522,14.6,14.6
+Income Tax Dept,ITR-V acknowledgement,PAN in lowercase then DOB as DDMMYYYY,75752326590720000,75752326590720000,56.1,56.1
+CAMS / KFintech CAS,mutual fund CAS,10 character PAN in uppercase,3089157760000,3089157760000,41.5,41.5
+CDSL,demat CAS,10 character PAN in uppercase,3089157760000,3089157760000,41.5,41.5
+NSDL,demat CAS,8 digit Client ID,100000000,100000000,26.6,26.6
+Bank of India,savings,first 4 letters of name (lowercase) then DDMM,366,167253216,8.5,27.3

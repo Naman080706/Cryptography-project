@@ -1,11 +1,19 @@
 institution,statement_type,rule_tokens,keyspace_name_known,RC4-128_median_s,RC4-128_result,AES-256_median_s,AES-256_result
-SBI Card,credit card,NAME4 DDMM,366,0.062,cracked,1.64,cracked
-ICICI Bank,savings,NAME4 DDMM,366,0.059,cracked,1.627,cracked
-Axis Bank,savings,NAME4 DDMM,366,0.057,cracked,1.592,cracked
-HDFC Bank,credit card,NAME4 DIGITS4,10000,1.076,cracked,86.6,projected
-HDFC Bank,savings,DDMMYYYY,24522,3.929,cracked,209.7,projected
-Kotak Mahindra Bank,savings,DDMMYYYY,24522,3.97,cracked,220.1,projected
-LIC,policy statement,DDMMYYYY,24522,4.133,cracked,227.6,projected
-State Bank of India,savings,DIGITS5,100000,14.541,cracked,899.1,projected
-CAMS / KFintech CAS,mutual fund CAS,PAN,3089157760000,973187212.4,projected,27734656958.0,projected
-Income Tax Dept,e-PAN,PAN DDMMYYYY,75752326590720000,24151853737524.0,projected,657576429847956.6,projected
+ICICI Bank,savings,NAME4 DDMM,366,0.057,cracked,1.654,cracked
+Axis Bank,credit card,NAME4 DDMM,366,0.059,cracked,1.638,cracked
+Bank of Baroda,savings,NAME4 DDMM,366,0.061,cracked,1.63,cracked
+Union Bank of India,savings,NAME4 DDMM,366,0.057,cracked,1.642,cracked
+Federal Bank,savings,NAME4 DDMM,366,0.064,cracked,1.606,cracked
+Bank of India,savings,NAME4 DDMM,366,0.074,cracked,1.718,cracked
+ICICI Bank,credit card,DIGITS4,10000,1.18,cracked,90.6,projected
+HDFC Bank,credit card,NAME4 DIGITS4,10000,1.079,cracked,87.5,projected
+Punjab National Bank,savings,DDMMYYYY,24522,4.008,cracked,220.8,projected
+Income Tax Dept,e-PAN,DDMMYYYY,24522,3.937,cracked,218.0,projected
+HDFC Bank,savings,DIGITS8,100000000,32927.1,projected,904102.9,projected
+Kotak Mahindra Bank,savings,DIGITS8,100000000,31635.2,projected,869642.4,projected
+NSDL,demat CAS,DIGITS8,100000000,32056.8,projected,948109.1,projected
+SBI Card,credit card,DDMMYYYY DIGITS4,245220000,83033.1,projected,2210758.1,projected
+SBI,savings,DIGITS5 DDMMYY,3660000000,1188847.9,projected,32771796.9,projected
+CAMS / KFintech CAS,mutual fund CAS,PAN,3089157760000,1000506971.8,projected,27864396067.6,projected
+CDSL,demat CAS,PAN,3089157760000,994744381.7,projected,28133119694.5,projected
+Income Tax Dept,ITR-V acknowledgement,PAN DDMMYYYY,75752326590720000,25311805542164.2,projected,683157071620972.5,projected
