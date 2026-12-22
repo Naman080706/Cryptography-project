@@ -1,0 +1,11 @@
+institution,statement_type,rule_plain_english,keyspace_name_known,keyspace_name_unknown,bits_name_known,bits_name_unknown
+SBI Card,credit card,first 4 letters of name in caps then DDMM of birth,366,167253216,8.5,27.3
+HDFC Bank,savings,date of birth as DDMMYYYY,24522,24522,14.6,14.6
+HDFC Bank,credit card,first 4 letters of name then last 4 digits of card,10000,4569760000,13.3,32.1
+ICICI Bank,savings,first 4 letters of name in caps then DDMM of birth,366,167253216,8.5,27.3
+Axis Bank,savings,first 4 letters of name then DDMM of birth,366,167253216,8.5,27.3
+Kotak Mahindra Bank,savings,date of birth as DDMMYYYY,24522,24522,14.6,14.6
+State Bank of India,savings,last 5 digits of account number,100000,100000,16.6,16.6
+LIC,policy statement,date of birth as DDMMYYYY,24522,24522,14.6,14.6
+Income Tax Dept,e-PAN,PAN in lowercase then DOB as DDMMYYYY,75752326590720000,75752326590720000,56.1,56.1
+CAMS / KFintech CAS,mutual fund CAS,10 character PAN,3089157760000,3089157760000,41.5,41.5
