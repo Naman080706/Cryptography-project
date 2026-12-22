@@ -1,0 +1,11 @@
+institution,category,statement_type,rule_plain_english,rule_tokens,rule_mask,source_url,source_checked_on,pdf_revision_observed,notes
+SBI Card,bank,credit card,first 4 letters of name in caps then DDMM of birth,NAME4 DDMM,?u?u?u?u?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+HDFC Bank,bank,savings,date of birth as DDMMYYYY,DDMMYYYY,?d?d?d?d?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+HDFC Bank,bank,credit card,first 4 letters of name then last 4 digits of card,NAME4 DIGITS4,?u?u?u?u?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+ICICI Bank,bank,savings,first 4 letters of name in caps then DDMM of birth,NAME4 DDMM,?u?u?u?u?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+Axis Bank,bank,savings,first 4 letters of name then DDMM of birth,NAME4 DDMM,?u?u?u?u?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+Kotak Mahindra Bank,bank,savings,date of birth as DDMMYYYY,DDMMYYYY,?d?d?d?d?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+State Bank of India,bank,savings,last 5 digits of account number,DIGITS5,?d?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+LIC,insurer,policy statement,date of birth as DDMMYYYY,DDMMYYYY,?d?d?d?d?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+Income Tax Dept,tax portal,e-PAN,PAN in lowercase then DOB as DDMMYYYY,PAN DDMMYYYY,?l?l?l?l?l?d?d?d?d?l?d?d?d?d?d?d?d?d,TODO-verify,,,representative format - confirm against current published source (FR-1)
+CAMS / KFintech CAS,other,mutual fund CAS,10 character PAN,PAN,?u?u?u?u?u?d?d?d?d?u,TODO-verify,,,representative format - confirm against current published source (FR-1)
