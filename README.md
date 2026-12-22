@@ -4,31 +4,54 @@ Cryptography course project. See `Bank Statement Password PRD.pdf` for the full 
 
 **All test data is synthetic. No real personal data is ever used (PRD §10).**
 
-## Done so far: keyspace audit (G1 / FR-1, FR-2 / Experiment 1)
+```
+pip install -r requirements.txt
+```
+
+## 1. Keyspace audit (G1 / FR-1, FR-2)
 
 - `catalogue.csv` — documented password formats, one row per institution.
   Rules are **representative placeholders marked `TODO-verify`**: before use,
   confirm each against the institution's own published source and fill
   `source_url` / `source_checked_on` (FR-1, risk table).
-- `keyspace.py` — computes each rule's guess-space with and without the
-  attacker knowing the customer's name; writes `keyspace_table.csv`.
-- `test_keyspace.py` — self-check.
+- `keyspace.py` → `keyspace_table.csv` — each rule's guess-space with and without
+  the attacker knowing the customer's name. Rules use the `rule_tokens` column
+  (`NAME<n>`, `DDMM`, `DDMMYY`, `DDMMYYYY`, `MMYYYY`, `YYYY`, `YY`, `PAN`,
+  `DIGITS<n>`, `ALNUM<n>`); date/year assumptions are constants in `keyspace.py`.
+
+## 2. Synthetic identities + locked test PDFs (FR-3)
+
+- `identities.py` — seeded, reproducible invented identities.
+- `make_test_pdfs.py` → `test_pdfs/` + `manifest.csv` — a blank PDF locked under
+  each rule, for both RC4-128 and AES-256.
+
+## 3. Crack harness (FR-4)
+
+- `crack.py` → `results.json` — rule-aware, name-known attack. Measures this
+  machine's guess rate per file, then recovers where cheap or projects from the
+  measured rate where full enumeration is absurd. Pure-Python single-thread CPU
+  floor (no GPU); hashcat would be far faster.
+
+## 4. The fix (FR-6)
+
+- `fix.py` — CSPRNG passphrase from the EFF long wordlist (`eff_large_wordlist.txt`,
+  7776 words; 6 words ~= 77 bits) + AES-256 re-lock + size/latency metrics vs the
+  legacy approach. CLI: `python fix.py statement.pdf`.
+- `app.py` — Flask demo: upload a plain PDF, get it re-locked with a random
+  passphrase, see the cost table. `python app.py` → http://127.0.0.1:5000
+
+## Tests
 
 ```
-python keyspace.py        # prints the table and writes keyspace_table.csv
-python test_keyspace.py   # -> ok
+python test_keyspace.py && python test_make_test_pdfs.py \
+  && python test_crack.py && python test_fix.py        # each -> ok
 ```
 
-Rules are expressed in the `rule_tokens` column (e.g. `NAME4 DDMM`): `NAME<n>`,
-`DDMM`, `DDMMYY`, `DDMMYYYY`, `MMYYYY`, `YYYY`, `YY`, `PAN`, `DIGITS<n>`,
-`ALNUM<n>`. Date and year assumptions are constants at the top of `keyspace.py`.
+## Not built yet
 
-## Not built yet (needs deps / external tools)
+- **hashcat path** (FR-4) — `pdf2john.py` + `hashcat` for GPU-comparable numbers
+  (the `rule_mask` / `hashcat_mode` columns are already in the catalogue/manifest).
+- **Fix overhead table** across varied real PDFs (FR-7) — `measure()` is ready.
+- **Summary-table generator** `make_tables.py` (FR-5, FR-8).
 
-- **Synthetic PDF generator + locker** (FR-3) — needs `pikepdf`.
-- **Crack-timing harness** (FR-4) — needs `pdf2john.py` + `hashcat` (and a GPU
-  for the benchmark numbers). The in-scope keyspaces are tiny, so a
-  dependency-free pure-Python brute force is a viable alternative for the small
-  cases; the PRD chose hashcat for benchmark comparability.
-- **Fix demo** (FR-6) — Flask + `pikepdf` AES-256 + `secrets` + EFF wordlist.
-- **Table generator** `make_tables.py` (FR-8).
+`eff_large_wordlist.txt` is the EFF long wordlist (CC-BY, eff.org).
