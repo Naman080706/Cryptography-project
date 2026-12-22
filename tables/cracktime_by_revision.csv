@@ -1,0 +1,11 @@
+institution,statement_type,rule_tokens,keyspace_name_known,RC4-128_median_s,RC4-128_result,AES-256_median_s,AES-256_result
+SBI Card,credit card,NAME4 DDMM,366,0.062,cracked,1.64,cracked
+ICICI Bank,savings,NAME4 DDMM,366,0.059,cracked,1.627,cracked
+Axis Bank,savings,NAME4 DDMM,366,0.057,cracked,1.592,cracked
+HDFC Bank,credit card,NAME4 DIGITS4,10000,1.076,cracked,86.6,projected
+HDFC Bank,savings,DDMMYYYY,24522,3.929,cracked,209.7,projected
+Kotak Mahindra Bank,savings,DDMMYYYY,24522,3.97,cracked,220.1,projected
+LIC,policy statement,DDMMYYYY,24522,4.133,cracked,227.6,projected
+State Bank of India,savings,DIGITS5,100000,14.541,cracked,899.1,projected
+CAMS / KFintech CAS,mutual fund CAS,PAN,3089157760000,973187212.4,projected,27734656958.0,projected
+Income Tax Dept,e-PAN,PAN DDMMYYYY,75752326590720000,24151853737524.0,projected,657576429847956.6,projected
