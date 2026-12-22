@@ -10,10 +10,12 @@ pip install -r requirements.txt
 
 ## 1. Keyspace audit (G1 / FR-1, FR-2)
 
-- `catalogue.csv` — documented password formats, one row per institution.
-  Rules are **representative placeholders marked `TODO-verify`**: before use,
-  confirm each against the institution's own published source and fill
-  `source_url` / `source_checked_on` (FR-1, risk table).
+- `catalogue.csv` — 18 documented password formats with `source_url` and
+  `source_checked_on` (FR-1). Sources are mostly **third-party guides** compiled
+  via web search on 2026-12-23 and they often conflict; the `notes` column flags
+  confidence per row. Before citing any figure in the paper, confirm each format
+  against the institution's **own** published documentation and get instructor
+  sign-off (PRD §10 ethics; risk table).
 - `keyspace.py` → `keyspace_table.csv` — each rule's guess-space with and without
   the attacker knowing the customer's name. Rules use the `rule_tokens` column
   (`NAME<n>`, `DDMM`, `DDMMYY`, `DDMMYYYY`, `MMYYYY`, `YYYY`, `YY`, `PAN`,
@@ -62,8 +64,9 @@ python test_keyspace.py && python test_make_test_pdfs.py && python test_crack.py
 
 - **hashcat path** (FR-4) — `pdf2john.py` + `hashcat` for GPU-comparable numbers
   (the `rule_mask` / `hashcat_mode` columns are already in the catalogue/manifest).
-- **Catalogue verification** — replace each `TODO-verify` rule with a confirmed
-  public source + date (FR-1).
+- **Official-source confirmation** — the 18 catalogue rules are web-researched
+  (mostly third-party); confirm each against the institution's own documentation
+  before publication (FR-1 / PRD §10).
 - **Usability pilot** of the passphrase (journal phase).
 
 `eff_large_wordlist.txt` is the EFF long wordlist (CC-BY, eff.org).
